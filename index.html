@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kasinot Brand Palette</title>
+<style>
+  :root {
+    --bg: #FAFAFB;
+    --surface: #FFFFFF;
+    --surface-2: #F4F2F7;
+    --border: #E4E0EA;
+    --text: #17141F;
+    --text-muted: #6E6879;
+    --text-faint: #9891A3;
+    --accent: #6C24E1;
+    --accent-soft: #F3ECFB;
+    --ring: rgba(108,36,225,0.35);
+    --shadow: 0 1px 2px rgba(23,20,31,0.06), 0 1px 1px rgba(23,20,31,0.04);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121016;
+      --surface: #1B1822;
+      --surface-2: #221E2B;
+      --border: #322C3D;
+      --text: #F1EEF7;
+      --text-muted: #ADA5BB;
+      --text-faint: #78708A;
+      --accent: #A472F2;
+      --accent-soft: #2C2438;
+      --ring: rgba(164,114,242,0.4);
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 1px rgba(0,0,0,0.3);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121016;
+    --surface: #1B1822;
+    --surface-2: #221E2B;
+    --border: #322C3D;
+    --text: #F1EEF7;
+    --text-muted: #ADA5BB;
+    --text-faint: #78708A;
+    --accent: #A472F2;
+    --accent-soft: #2C2438;
+    --ring: rgba(164,114,242,0.4);
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 1px 1px rgba(0,0,0,0.3);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.5;
+  }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+  }
+
+  header.page {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    text-wrap: balance;
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 16px;
+    max-width: 62ch;
+    margin: 0;
+  }
+
+  .theme-toggle {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+
+  .theme-toggle button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .theme-toggle button[aria-pressed="true"] {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .intro-box {
+    margin-top: 28px;
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 14.5px;
+    color: var(--text);
+  }
+  .intro-box b { font-weight: 700; }
+  .intro-box code {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    background: rgba(0,0,0,0.06);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+
+  section.group {
+    margin-top: 56px;
+  }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+  }
+
+  .eyebrow {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  h2 {
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .group-desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 72ch;
+    margin: 6px 0 24px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 16px;
+  }
+
+  .grid.dense {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch {
+    height: 76px;
+    width: 100%;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card.dense .swatch { height: 52px; }
+
+  .card-body {
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card.dense .card-body { padding: 9px 11px 11px; gap: 3px; }
+
+  .var-name {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 12px;
+    color: var(--text-faint);
+    word-break: break-all;
+  }
+
+  .value {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    font-size: 13.5px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .usage {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  footer.page {
+    margin-top: 64px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+  footer.page code {
+    font-family: ui-monospace, monospace;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="page">
+    <div>
+      <h1>Kasinot Brand Palette</h1>
+      <p class="subtitle">Every color used in the Kasinot theme, read directly from <code>src/scss/partials/_variables.scss</code>. Use this as the shopping list when picking colors for the new Norwegian site.</p>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Preview background">
+      <button type="button" data-mode="light" aria-pressed="true">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <div class="intro-box">
+    <b>How to read this page:</b> this is the current <b>Purple</b> palette. For the Norway site, only the colors in <b>Section 1</b> need new values. Section 2 updates itself automatically (it's just the Section 1 colors at different opacities). Section 3 is shared plumbing &mdash; grey, white, black, success/error states &mdash; and should normally stay untouched.
+  </div>
+
+  <!-- SECTION 1 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="eyebrow">Section 1</span>
+      <h2>Site-specific &mdash; pick new colors here</h2>
+    </div>
+    <p class="group-desc">These 12 tokens define the brand look. Swap these and the whole site re-colors.</p>
+
+    <div class="grid" id="grid-brand"></div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="eyebrow">Section 2</span>
+      <h2>Auto-derived tints &amp; gradients</h2>
+    </div>
+    <p class="group-desc">Transparent versions and gradients built from the Section 1 colors above. No separate decision needed &mdash; shown here so you can see what they'll look like once Section 1 changes.</p>
+
+    <div class="grid dense" id="grid-derived"></div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section class="group">
+    <div class="group-head">
+      <span class="eyebrow">Section 3</span>
+      <h2>Shared colors &mdash; keep as-is</h2>
+    </div>
+    <p class="group-desc">Neutrals, status colors, links and shadows used identically across every Kasinot site regardless of language or brand color. Leave these alone unless there's a specific reason to change them.</p>
+
+    <div class="grid dense" id="grid-shared"></div>
+  </section>
+
+  <footer class="page">
+    Source: <code>src/scss/partials/_variables.scss</code>, lines 16&ndash;191.
+  </footer>
+
+</div>
+
+<script>
+  const brand = [
+    { name: "--color-primary", value: "#6C24E1", usage: "Main brand color — buttons, links, active nav, icons" },
+    { name: "--color-primary-hover", value: "#5A1DBD", usage: "Hover / pressed state for primary elements" },
+    { name: "--color-primary-dark", value: "#5A1DBD", usage: "Dark variant (currently same as hover)" },
+    { name: "--color-primary-light", value: "#7B39E5", usage: "Lighter tint, used inside gradients" },
+    { name: "--color-primary-vivid", value: "#AA39FF", usage: "Vivid accent, source for the -25/-55/-35 tints" },
+    { name: "--color-accent", value: "#0CF2F2", usage: "Secondary cyan accent — gradient end point" },
+    { name: "--color-hero-bg", value: "#2B1FD6", usage: "Hero section background" },
+    { name: "--color-footer-hover", value: "#6C24E1", usage: "Footer link hover color" },
+    { name: "--color-callout-bg", value: "#F3ECFB", usage: "Background tint for callout / info boxes" },
+    { name: "--color-callout-text", value: "#BFB0CA", usage: "Muted text inside callout boxes" },
+    { name: "--color-error-title", value: "#262C34", usage: "404 / error page heading — check contrast if the hero background changes" },
+    { name: "--color-error-text", value: "#9CA3AF", usage: "404 / error page body text — same contrast caveat" },
+  ];
+
+  const derived = [
+    { name: "--color-primary-80", value: "rgba(108,36,225,0.80)", usage: "primary @ 80%" },
+    { name: "--color-primary-35", value: "rgba(108,36,225,0.35)", usage: "primary @ 35%" },
+    { name: "--color-primary-10", value: "rgba(108,36,225,0.10)", usage: "primary @ 10%" },
+    { name: "--color-primary-05", value: "rgba(108,36,225,0.05)", usage: "primary @ 5%" },
+    { name: "--color-primary-25", value: "rgba(170,57,255,0.25)", usage: "vivid @ 25%" },
+    { name: "--color-primary-vivid-55", value: "rgba(170,57,255,0.55)", usage: "vivid @ 55%" },
+    { name: "--color-primary-vivid-35", value: "rgba(170,57,255,0.35)", usage: "vivid @ 35%" },
+    { name: "--color-shadow-brand", value: "rgba(121,12,203,0.12)", usage: "Brand-tinted drop shadow" },
+    { name: "--gradient-brand", value: "linear-gradient(127deg, #7B39E5 50.22%, #0CF2F2 148.31%)", usage: "General brand gradient" },
+    { name: "--gradient-btn", value: "radial-gradient(circle at 50% 50%, #7B39E5, #0CF2F2)", usage: "Button gradient" },
+    { name: "--gradient-sidebar-fade", value: "linear-gradient(0deg, rgba(121,12,203,0.06), rgba(121,12,203,0))", usage: "Sidebar fade-out" },
+  ];
+
+  const shared = [
+    { name: "--color-dark", value: "#0B0F1D", usage: "Base near-black, all dark neutrals derive from this" },
+    { name: "--color-white", value: "#FFFFFF", usage: "Base white, all white opacity tints derive from this" },
+    { name: "--color-grey", value: "rgba(11,15,29,0.55)", usage: "Default grey text" },
+    { name: "--color-grey (scale base)", value: "#9CA3AF", usage: "Base for the grey-64/48/24/16/12/08/05 scale" },
+    { name: "--color-bg-body", value: "#FFFFFF", usage: "Default page background" },
+    { name: "--color-bg-light", value: "#F9F9FA", usage: "Light section background" },
+    { name: "--color-bg-dark", value: "#0B0F1D", usage: "Dark section background" },
+    { name: "--color-success", value: "#52AA00", usage: "Success state (+ 48/06/02 tints)" },
+    { name: "--color-error", value: "#DC3232", usage: "Error state (+ 48/06/02 tints)" },
+    { name: "--color-rating", value: "#F39A00", usage: "Star rating fill (+ 16/04 tints)" },
+    { name: "--color-link", value: "#4570FF", usage: "Inline text links" },
+    { name: "--color-focus-ring", value: "rgba(69,112,255,0.45)", usage: "Keyboard focus outline" },
+    { name: "--color-shadow-drop", value: "rgba(0,0,0,0.10)", usage: "Standard drop shadow" },
+    { name: "--color-shadow-heavy", value: "rgba(0,0,0,0.35)", usage: "Heavy / modal shadow" },
+    { name: "--color-shadow-light", value: "rgba(0,0,0,0.06)", usage: "Subtle card shadow" },
+    { name: "--color-shadow-card", value: "rgba(173,173,173,0.12)", usage: "Card outline shadow" },
+    { name: "--color-black", value: "#000000", usage: "Pure black, edge cases only" },
+    { name: "--color-pm-text", value: "#050511", usage: "Payment-method block text" },
+  ];
+
+  function el(tag, cls, html) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  function renderGrid(containerId, items, dense) {
+    const grid = document.getElementById(containerId);
+    items.forEach(item => {
+      const card = el('div', 'card' + (dense ? ' dense' : ''));
+      const swatch = el('div', 'swatch');
+      swatch.style.background = item.value;
+      card.appendChild(swatch);
+      const body = el('div', 'card-body');
+      body.appendChild(el('div', 'var-name', item.name));
+      body.appendChild(el('div', 'value', item.value));
+      body.appendChild(el('div', 'usage', item.usage));
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  }
+
+  renderGrid('grid-brand', brand, false);
+  renderGrid('grid-derived', derived, true);
+  renderGrid('grid-shared', shared, true);
+
+  const buttons = document.querySelectorAll('.theme-toggle button');
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.mode;
+      document.documentElement.setAttribute('data-theme', mode);
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+</script>
+</body>
+</html>
